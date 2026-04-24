@@ -2,40 +2,106 @@
 
 @section('content')
 
-<h2>Students</h2>
+<div class="container">
 
-<form method="GET" class="mb-3">
-    <input type="text" name="search" value="{{ $search }}" placeholder="Search..." class="form-control">
-</form>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold">🎓 Students</h2>
 
-<a href="{{ route('students.create') }}" class="btn btn-primary mb-3">Add Student</a>
+        <a href="{{ route('students.create') }}" class="btn btn-primary shadow-sm">
+            + Add Student
+        </a>
+    </div>
+    <form method="GET" class="mb-4">
+        <div class="input-group shadow-sm">
+            <input type="text"
+                   name="search"
+                   value="{{ $search }}"
+                   class="form-control"
+                   placeholder="🔍 Search student by name, course, or year...">
 
-<table class="table table-bordered">
-<tr>
-    <th>Name</th>
-    <th>Course</th>
-    <th>Year</th>
-    <th>QR</th>
-    <th>Actions</th>
-</tr>
+            <button class="btn btn-dark">Search</button>
+        </div>
+    </form>
 
-@foreach($students as $student)
-<tr>
-    <td>{{ $student->name }}</td>
-    <td>{{ $student->course }}</td>
-    <td>{{ $student->year }}</td>
-    <td>{!! $student->qr !!}</td>
-    <td>
-        <a href="{{ route('students.show', $student->id) }}" class="btn btn-info btn-sm">View</a>
-        <a href="{{ route('students.edit', $student->id) }}" class="btn btn-warning btn-sm">Edit</a>
-        <form action="{{ route('students.destroy', $student->id) }}" method="POST" style="display:inline;">
-            @csrf @method('DELETE')
-            <button class="btn btn-danger btn-sm">Delete</button>
-        </form>
-    </td>
-</tr>
-@endforeach
+    {{-- TABLE CARD --}}
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
 
-</table>
+            <div class="table-responsive">
+                <table class="table align-middle table-hover">
+
+                    <thead class="table-dark">
+                        <tr>
+                            <th>Name</th>
+                            <th>Course</th>
+                            <th>Year</th>
+                            <th>QR Code</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        @forelse($students as $student)
+                        <tr>
+
+                            <td class="fw-semibold">{{ $student->name }}</td>
+                            <td>{{ $student->course }}</td>
+                            <td>
+                                <span class="badge bg-info text-dark">
+                                    Year {{ $student->year }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <div class="bg-light p-2 rounded d-inline-block shadow-sm">
+                                    {!! $student->qr !!}
+                                </div>
+                            </td>
+
+                            <td class="text-center">
+
+                                <a href="{{ route('students.show', $student->id) }}"
+                                   class="btn btn-sm btn-info text-white mb-1">
+                                    View
+                                </a>
+
+                                <a href="{{ route('students.edit', $student->id) }}"
+                                   class="btn btn-sm btn-warning mb-1">
+                                    Edit
+                                </a>
+
+                                <form action="{{ route('students.destroy', $student->id) }}"
+                                      method="POST"
+                                      class="d-inline">
+                                    @csrf
+                                    @method('DELETE')
+
+                                    <button class="btn btn-sm btn-danger"
+                                            onclick="return confirm('Delete this student?')">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </td>
+
+                        </tr>
+                        @empty
+                        <tr>
+                            <td colspan="5" class="text-center text-muted py-4">
+                                No students found 
+                            </td>
+                        </tr>
+                        @endforelse
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </div>
+    </div>
+
+</div>
 
 @endsection
