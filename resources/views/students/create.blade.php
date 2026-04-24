@@ -3,7 +3,6 @@
 @section('content')
 
 <div class="container">
-
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h2 class="fw-bold">Add Student</h2>
 
